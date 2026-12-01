@@ -1,0 +1,22 @@
+#!/bin/bash
+python3 mt_vrp_o_vary_num_segments_ral.py presented
+python3 mt_vrp_o_vary_num_segments_ral.py no_affine_heuristic
+python3 mt_vrp_o_vary_num_segments_ral.py nonlazy
+python3 mt_vrp_o_vary_num_targets_ral.py presented
+python3 mt_vrp_o_vary_num_targets_ral.py no_affine_heuristic
+python3 mt_vrp_o_vary_num_targets_ral.py nonlazy
+python3 mt_vrp_o_vary_num_segments_ral_maze.py presented
+python3 mt_vrp_o_vary_num_segments_ral_maze.py no_affine_heuristic
+python3 mt_vrp_o_vary_num_segments_ral_maze.py nonlazy
+python3 mt_vrp_o_vary_num_segments_ral_maze_9targets.py nonlazy
+python3 mt_vrp_o_vary_num_targets_ral_maze.py presented
+python3 mt_vrp_o_vary_num_targets_ral_maze.py no_affine_heuristic
+python3 mt_vrp_o_vary_num_targets_ral_maze.py nonlazy
+
+# For running nonmax heuristic
+# python3 mt_vrp_o_vary_num_targets_ral.py presented
+# python3 mt_vrp_o_vary_num_targets_ral_maze.py presented
+
+# For running variance analysis experiments
+# python3 mt_vrp_o_vary_num_segments_ral.py presented
+# python3 mt_vrp_o_vary_num_targets_ral.py presented

@@ -1,0 +1,12 @@
+build
+*.swp
+data
+plotting_scripts
+plots
+scripts/__pycache__
+*.pkl
+*.npy
+*.mp4
+*.zip
+*.cfg
+*.dot
