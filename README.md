@@ -46,10 +46,16 @@ make -j10
 ```
 
 ## Downloading instances
-To 
+In the data folder, run
+```cmd
+mkdir 11_15_2026
+mkdir 11_16_2026
+mkdir 11_17_2026
+```
+Download the mt_vrp_o_instances_more_capacity.zip file at https://drive.proton.me/urls/7S2EM9GC98#iC46Gaidqch2 and extract it inside the 11_15_2026 folder. Download the mt_vrp_o_instances_more_capacity_maze.zip file at https://drive.proton.me/urls/8RHFCX8ZSM#xpeB59thXoAg and extract it inside the 11_15_2026 folder. Download the mt_vrp_o_instances_more_capacity_reduce_num_targets_from_15.zip file at https://drive.proton.me/urls/5AVFKWEJNC#Hav0EHDUiQUt and extract it inside the 11_15_2026 folder. Download the mt_vrp_o_instances_more_capacity_reduce_num_targets_from_15_maze.zip file at https://drive.proton.me/urls/ADCTYSQ5E0#RdZDZxkb1kSF and extract it inside the 11_15_2026 folder. Download the mt_vrp_o_instances_vary_mean_sum_of_tws_start_with_90.zip file at https://drive.proton.me/urls/1Y02CSXY1R#W4FmZISSorib and extract it inside the 11_16_2026 folder. Download the mt_vrp_o_instances_vary_num_agents.zip file at https://drive.proton.me/urls/9F7VDZJRRW#AgRMjImI245u and extract it inside the 11_17_2026 folder.
 
 ## Instance generation
-The following commands require being in the scripts folder.
+This is not required if instances were downloaded as described above. The following commands require being in the scripts folder.
 
 To generate the 12-target instances for varying the number of segments in random grids, in mt_vrp_o_vary_num_segments_ral.py, change "gen_instances = False" to "gen_instances = True" and change "run_no_planners = False" to "run_no_planners = True". Then run
 ```cmd
