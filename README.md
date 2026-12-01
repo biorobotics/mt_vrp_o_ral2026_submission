@@ -3,12 +3,15 @@
 Note: this file is best viewed in a markdown viewer, e.g. https://github.com/joeyespo/grip.
 
 ## Dependencies
-Python 3.10.12
+Python 3.10.12 (TODO: check version)
 
 Mosek 10.2. We believe we used the installation instructions here: https://docs.mosek.com/latest/install/installation.html. You need to perform the General Setup. Put the mosek folder in the "\~" directory.
 
+CGAL (TODO: specify version)
+
+TODO: check versions for the following once experiments are done
 ```cmd
-pip install gurobipy==11.0.3
+pip install gurobipy==12.0.3
 pip install scipy==1.14.1
 pip install opencv-python==4.10.0.84
 pip install shapely==2.0.6
