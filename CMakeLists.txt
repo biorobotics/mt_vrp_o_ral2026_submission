@@ -15,12 +15,11 @@ set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${PROJECT_SOURCE_DIR}/cmake_modules)
 find_package(pybind11 REQUIRED)
 find_package(OpenMP REQUIRED)
 find_package(CGAL REQUIRED)
-find_package(IPOPT REQUIRED)
 
 include_directories(
   include
   $ENV{HOME}/gurobi1203/linux64/include/
-  $ENV{HOME}/mosek/10.1/tools/platform/linux64x86/h
+  $ENV{HOME}/mosek/10.2/tools/platform/linux64x86/h
 )
 
 find_library(MOSEK_LIBRARIES mosek64 HINTS $ENV{HOME}/mosek/10.1/tools/platform/linux64x86/bin)

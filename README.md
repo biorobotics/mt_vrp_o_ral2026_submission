@@ -3,6 +3,9 @@
 Note: this file is best viewed in a markdown viewer, e.g. https://github.com/joeyespo/grip.
 
 ## Dependencies
+Python 3.10.12
+
+Mosek 10.2. We believe we used the installation instructions here: https://docs.mosek.com/latest/install/installation.html. You need to perform the General Setup. Put the mosek folder in the "\~" directory.
 
 ```cmd
 pip install gurobipy==11.0.3
@@ -28,7 +31,7 @@ Then go into polyanya/anyangle/polyanya/utils and run
 make fast
 ```
 
-Another dependency is Gurobi (we used 11.0.3). Follow the instructions here: https://support.gurobi.com/hc/en-us/articles/4534161999889-How-do-I-install-Gurobi-Optimizer. We require the full installation, not python only. Put the gurobi1103 folder in the "\~" directory.
+Another dependency is Gurobi (we used 12.0.3). Follow the instructions here: https://support.gurobi.com/hc/en-us/articles/4534161999889-How-do-I-install-Gurobi-Optimizer. We require the full installation, not python only. Put the gurobi1203 folder in the "\~" directory.
 
 Now create the following symlinks
 ```cmd
