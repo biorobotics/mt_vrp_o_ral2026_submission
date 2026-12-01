@@ -22,7 +22,7 @@ include_directories(
   $ENV{HOME}/mosek/10.2/tools/platform/linux64x86/h
 )
 
-find_library(MOSEK_LIBRARIES mosek64 HINTS $ENV{HOME}/mosek/10.1/tools/platform/linux64x86/bin)
+find_library(MOSEK_LIBRARIES mosek64 HINTS $ENV{HOME}/mosek/10.2/tools/platform/linux64x86/bin)
 
 pybind11_add_module(polyanya_wrapper
   src/bind_polyanya_wrapper.cpp
