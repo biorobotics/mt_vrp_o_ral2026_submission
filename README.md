@@ -14,6 +14,7 @@ pip install gurobipy==12.0.0
 pip install scipy==1.15.1
 pip install opencv-python==4.10.0.84
 pip install shapely==2.0.6
+pip install prtpy==0.8.3
 ```
 
 This code uses pybind11. The experiments in the paper used pybind11 2.11.1 packaged with drake 1.26.0-1, which we installed via apt, as detailed here: https://drake.mit.edu/apt.html. We have also tested the code using pybind11 3.0.1, which can be installed as follows:
