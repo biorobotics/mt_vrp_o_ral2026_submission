@@ -13,14 +13,14 @@ np.set_printoptions(linewidth=np.inf)
 
 repo_path = '../'
 
-instance_superdirs = [repo_path + '/data/11_16_2026/mt_vrp_o_instances_vary_mean_sum_of_tws_v2/']
-save_superdir = repo_path + '/data/11_16_2026/mt_vrp_o_instances_vary_mean_sum_of_tws_v2/'
+instance_superdirs = [repo_path + '/data/11_16_2026/mt_vrp_o_instances_vary_mean_sum_of_tws_start_with_90/']
+save_superdir = repo_path + '/data/11_16_2026/mt_vrp_o_instances_vary_mean_sum_of_tws_start_with_90/'
 
 do_save = True
 
-initial_min_sum_of_tws = 69
-initial_max_sum_of_tws = 71
-target_num_options = [15]
+initial_min_sum_of_tws = 89
+initial_max_sum_of_tws = 91
+target_num_options = [12]
 
 for instance_superdir in instance_superdirs:
   for instance_folder in sorted(os.listdir(instance_superdir)):
@@ -59,7 +59,7 @@ for instance_superdir in instance_superdirs:
     rng = np.random.default_rng(np.random.SeedSequence(12345).spawn(random_seed + 1)[-1])
 
     eps = 1e-5
-    for mean_sum_of_tws in [50, 30, 10]:
+    for mean_sum_of_tws in [70, 50, 30]:
       min_sum_of_tws = mean_sum_of_tws - 1
       max_sum_of_tws = mean_sum_of_tws + 1
 
