@@ -4,7 +4,6 @@ from png_to_boxes import im_to_rects, rects_to_polytopes, get_shared_rect_bounda
 from fixed_sequence_planner_fast_targets import fixed_sequence_planner_fast_targets
 from mt_vrp_o_branch_and_price_fast_targets import mt_vrp_o_branch_and_price_planner
 from mt_vrp_o_branch_and_price_fast_tw import mt_vrp_o_branch_and_price_planner as mt_vrp_o_branch_and_price_planner_tw_labels
-from mt_vrp_o_pyvrp import mt_vrp_o_pyvrp
 
 import sys
 sys.path.append('../build/')
@@ -31,22 +30,15 @@ if __name__ == '__main__':
     pass
 
   run_branch_and_price = True
-  run_pyvrp = False
 
   run_no_planners = True
 
   time_limit = 600.
 
-  targets_slower_than_agent = True
-  slow_agent = False
-
   # map_file = '../maps/maze512-1-0.png'
   # prespecify_num_segments_in_instance_gen = False
 
   map_file = ''
-  prespecify_num_segments_in_instance_gen = targets_slower_than_agent or slow_agent
-
-  capacitated = True
 
   # Random seed is for instance generation
   for random_seed in [0]:
@@ -58,15 +50,18 @@ if __name__ == '__main__':
       max_num_tw = 2
       target_vmin = 0.5
       target_vmax = 1.
-      capacity_factor = 1.
+      capacity_factor = 2.
       min_demand = 1
       max_demand = 10
       for num_agents in [3]:
         for num_cells in [30]:
-          for vmax_agent in [4.0]:
-            instance_prefix = repo_path + '/data/11_06_2026/mt_vrp_o_instances_nonuniform/'
+          for vmax_agent in [1.0]:
+            if num_targets == 15:
+              instance_prefix = repo_path + '/data/11_15_2026/mt_vrp_o_instances_more_capacity/'
+            else:
+              instance_prefix = repo_path + '/data/11_15_2026/mt_vrp_o_instances_more_capacity_reduce_num_targets_from_15/'
             if len(map_file):
-              instance_path = instance_prefix + '/targ' + str(num_targets) + '_win' + str(min_sum_of_tws) + '_' + str(max_sum_of_tws) + '_random_seed' + str(random_seed) + '_occprob' + str(occupancy_prob) + '_vmaxa' + str(vmax_agent) + '_num_tw' + str(min_num_tw) + '_' + str(max_num_tw) + '_' + str(num_agents) + 'agents_capfactor' + str(capacity_factor) + '_vmint' + str(target_vmin) + '_vmaxt' + str(target_vmax) + '_demand' + str(min_demand) + '_' + str(max_demand) + '/'
+              instance_path = instance_prefix + '/targ' + str(num_targets) + '_win' + str(min_sum_of_tws) + '_' + str(max_sum_of_tws) + '_random_seed' + str(random_seed) + '_vmaxa' + str(vmax_agent) + '_num_tw' + str(min_num_tw) + '_' + str(max_num_tw) + '_' + str(num_agents) + 'agents_capfactor' + str(capacity_factor) + '_vmint' + str(target_vmin) + '_vmaxt' + str(target_vmax) + '_demand' + str(min_demand) + '_' + str(max_demand) + '/'
             else:
               instance_path = instance_prefix + '/targ' + str(num_targets) + '_win' + str(min_sum_of_tws) + '_' + str(max_sum_of_tws) + '_random_seed' + str(random_seed) + '_occprob' + str(occupancy_prob) + '_vmaxa' + str(vmax_agent) + '_num_tw' + str(min_num_tw) + '_' + str(max_num_tw) + '_' + str(num_agents) + 'agents_capfactor' + str(capacity_factor) + '_vmint' + str(target_vmin) + '_vmaxt' + str(target_vmax) + '_demand' + str(min_demand) + '_' + str(max_demand) + '_' + str(num_cells) + 'cells/'
 
@@ -164,30 +159,54 @@ if __name__ == '__main__':
 
             if run_branch_and_price:
               if len(sys.argv) == num_necessary_argv:
+                planner_name = sys.argv[1]
                 if sys.argv[1] == 'presented':
                   only_compute_tour_costs_for_int_feas_solns = True
                   only_compute_tour_costs_for_mp_solns = True
                   use_affine_h_val = True
+                  use_lbg = False
+                  use_path_unfolding = False
                   num_segments_per_target = np.load('best_num_segments_per_target_presented.npy').item()
                 elif sys.argv[1] == 'no_affine_heuristic':
                   only_compute_tour_costs_for_int_feas_solns = True
                   only_compute_tour_costs_for_mp_solns = True
                   use_affine_h_val = False
+                  use_lbg = False
+                  use_path_unfolding = False
                   num_segments_per_target = np.load('best_num_segments_per_target_no_affine_heuristic.npy').item()
                 elif sys.argv[1] == 'nonlazy':
                   only_compute_tour_costs_for_int_feas_solns = False
                   only_compute_tour_costs_for_mp_solns = False
                   use_affine_h_val = True
+                  use_lbg = False
+                  use_path_unfolding = False
                   num_segments_per_target = np.load('best_num_segments_per_target_nonlazy.npy').item()
+                elif sys.argv[1] == 'lbg':
+                  only_compute_tour_costs_for_int_feas_solns = True
+                  only_compute_tour_costs_for_mp_solns = True
+                  use_affine_h_val = False
+                  use_lbg = True
+                  use_path_unfolding = False
+                  num_segments_per_target = np.load('best_num_segments_per_target_lbg.npy').item()
+                elif sys.argv[1] == 'path_unfolding':
+                  only_compute_tour_costs_for_int_feas_solns = True
+                  only_compute_tour_costs_for_mp_solns = True
+                  use_affine_h_val = False
+                  use_lbg = True
+                  use_path_unfolding = True
+                  num_segments_per_target = np.load('best_num_segments_per_target_path_unfolding.npy').item()
                 else:
                   assert False, 'Unrecognized planner'
 
                 print('Running %s method' %(sys.argv[1]))
                 print('num_segments_per_target = %d' %(num_segments_per_target))
               else:
+                planner_name = 'presented'
                 only_compute_tour_costs_for_int_feas_solns = True
                 only_compute_tour_costs_for_mp_solns = True
                 use_affine_h_val = True
+                use_lbg = False
+                use_path_unfolding = False
                 num_segments_per_target = np.load('best_num_segments_per_target_presented.npy').item()
 
               use_target_labels = False
@@ -236,6 +255,8 @@ if __name__ == '__main__':
                 params_dict['use_vgraph_for_ub'] = True
                 params_dict['use_vgraph_for_lb'] = True
                 params_dict['simplify_ub_computation_because_targets_are_slow'] = True
+                params_dict['use_lbg'] = use_lbg
+                params_dict['use_path_unfolding'] = use_path_unfolding
 
                 num_threads = psutil.cpu_count(logical=False) - 1 # Leave one core free for OS tasks
                 if use_target_labels:
@@ -250,35 +271,9 @@ if __name__ == '__main__':
                 if len(lines) and lines[0] == 'True\n':
                   input('Paused. Press enter to continue')
 
-            if run_pyvrp:
-              for num_initial_samples_per_target in [64]:
-                print('Running pyvrp')
-                trial_timestr = time.strftime("%Y%m%d-%H%M%S")
-                save_path = experiment_path + '/pyvrp_mt_vrp_o_' + experiment_timestr + '/' + trial_timestr + '/'
-                i = 0
-                while os.path.exists(save_path):
-                  save_path = experiment_path + '/pyvrp_mt_vrp_o_' + experiment_timestr + '/' + trial_timestr + '_' + str(i) + '/'
-                  i += 1
-                if do_save:
-                  assert(not os.path.exists(save_path))
-                  os.makedirs(save_path)
-                  np.save(save_path + '/instance_path.npy', instance_path)
-
-                params_dict = dict()
-                params_dict['num_initial_samples_per_target'] = num_initial_samples_per_target
-
-                ret = mt_vrp_o_pyvrp(tw_p0, tw_vels, tws, tw_to_target_ptr, target_to_tw_ptr, vmax_agent, start_positions[0], 0., psutil.cpu_count(logical=False), num_agents, time_limit, do_save, save_path, params_dict, demand_per_target, capacity_per_agent, obstacles_info)
-                
-                time_seq_per_agent, pos_seq_per_agent, target_interception_times, target_seq_per_agent, cost, planning_time = ret
-
-                with open('pause.txt', 'r') as f:
-                  lines = f.readlines()
-                if len(lines) and lines[0] == 'True\n':
-                  input('Paused. Press enter to continue')
-
   load_saved = True
   if load_saved:
-    experiment_paths = [repo_path + '/data/11_06_2026/branch_and_price_mt_vrp_o_20261106-161246/']
+    experiment_paths = [repo_path + '/data/11_17_2026/branch_and_price_mt_vrp_o_20261117-225329/']
     found = False
     for experiment_path in experiment_paths:
       for folder in os.listdir(experiment_path):
@@ -319,4 +314,4 @@ if __name__ == '__main__':
               map_lb, \
               map_ub, \
               T, \
-              obstacle_rects, anti_tws, anti_tw_p0, anti_tw_vels, anti_tw_to_target_ptr, target_to_anti_tw_ptr, pos_trj_per_target=pos_trj_per_target, initial_anti_tw_pos_trj_per_target=initial_anti_tw_pos_trj_per_target, final_anti_tw_pos_trj_per_target=final_anti_tw_pos_trj_per_target, target_rads=target_rads, progress_time=True, show_anti_tw=True, show_agents=True, show_path=True, show_tw=True, show_depots=True)
+              obstacle_rects, anti_tws, anti_tw_p0, anti_tw_vels, anti_tw_to_target_ptr, target_to_anti_tw_ptr, pos_trj_per_target=pos_trj_per_target, initial_anti_tw_pos_trj_per_target=initial_anti_tw_pos_trj_per_target, final_anti_tw_pos_trj_per_target=final_anti_tw_pos_trj_per_target, target_rads=target_rads, progress_time=True, show_anti_tw=True, show_agents=True, show_path=True, show_tw=True, show_depots=True, show_demands=False, demands=demand_per_target)

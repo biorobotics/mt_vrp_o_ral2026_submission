@@ -24,7 +24,7 @@ def visualize(time_seqs_per_agent, \
               map_lb, \
               map_ub, \
               T, \
-              obstacle_rects, anti_tws=[], anti_tw_p0=[], anti_tw_vels=[], anti_tw_to_target_ptr=[], target_to_anti_tw_ptr=[], usable_intervals=dict(), free_space_rects=[], target_rads=None, pos_trj_per_target=None, initial_anti_tw_pos_trj_per_target=None, final_anti_tw_pos_trj_per_target=None, progress_time=True, show_agents=True, show_depots=True, show_targets=True, show_path=True, show_anti_tw=True, segment_start_times=[], segment_to_tw_ptr=[], show_tw=True):
+              obstacle_rects, anti_tws=[], anti_tw_p0=[], anti_tw_vels=[], anti_tw_to_target_ptr=[], target_to_anti_tw_ptr=[], usable_intervals=dict(), free_space_rects=[], target_rads=None, pos_trj_per_target=None, initial_anti_tw_pos_trj_per_target=None, final_anti_tw_pos_trj_per_target=None, progress_time=True, show_agents=True, show_depots=True, show_targets=True, show_path=True, show_anti_tw=True, segment_start_times=[], segment_to_tw_ptr=[], show_tw=True, show_demands=False, demands=None):
   matplotlib.rcParams.update({'font.size': 45})
 
   if show_anti_tw:
@@ -340,6 +340,22 @@ def visualize(time_seqs_per_agent, \
   for agent_number_handle in agent_number_handles:
     agent_number_handle.set_zorder(max([_.zorder for _ in ax.get_children()]) + 1)
 
+  if show_demands and demands is not None:
+    demand_handles = []
+    for target_idx in range(num_targets):
+      longest_local_tw_idx = np.argmax(tws[target_to_tw_ptr[target_idx], 1] - tws[target_to_tw_ptr[target_idx], 0])
+      tw_idx = target_to_tw_ptr[target_idx][longest_local_tw_idx]
+      start_point = tw_p0[tw_idx] + tw_vels[tw_idx]*tws[tw_idx, 0]
+      end_point = tw_p0[tw_idx] + tw_vels[tw_idx]*tws[tw_idx, 1]
+      alpha = 0.5
+      if target_idx in [1, 10]:
+        alpha = 0.25
+      mid_point = alpha*start_point + (1 - alpha)*end_point
+      demand_handles.append(ax.scatter([mid_point[0]], [mid_point[1]], s=scatter_size/2*1.75, edgecolors='black', facecolor='white', linewidths=1, marker='o'))
+      demand_handles.append(ax.scatter([mid_point[0]], [mid_point[1]], s=scatter_size/2*1, edgecolors='black', facecolor='black', linewidths=1, marker='$' + str(int(demands[target_idx])) + '$'))
+    for handle in demand_handles:
+      handle.set_zorder(max([_.zorder for _ in ax.get_children()]) + 1)
+
   ax.set_aspect('equal')
 
   plt.draw()
@@ -347,8 +363,9 @@ def visualize(time_seqs_per_agent, \
   x_seq_during_animation_per_agent = [[] for agent_idx in range(num_agents)]
   y_seq_during_animation_per_agent = [[] for agent_idx in range(num_agents)]
 
-  scale_fact = 4
+  # scale_fact = 4
   # scale_fact = 8
+  scale_fact = 1
   num_initial_frames = 40
   num_frames = int(num_initial_frames + scale_fact*(T + 1))
   max_interception_time = np.amax(target_interception_times)
@@ -510,7 +527,7 @@ def visualize(time_seqs_per_agent, \
         if target_rads is not None and show_targets:
           target_circle_handles[target_idx].set(color=(0, 0, 0, 0))
 
-    return *obstacle_rect_handles, *agent_scatter_handles, *agent_arrow_handles, *depot_scatter_handles, *target_scatter_handles, *target_line_handles, *agent_path_handles, *free_space_rect_handles, *agent_number_handles, *target_circle_handles
+    return *obstacle_rect_handles, *agent_scatter_handles, *agent_arrow_handles, *depot_scatter_handles, *target_scatter_handles, *target_line_handles, *agent_path_handles, *free_space_rect_handles, *agent_number_handles, *target_circle_handles, *demand_handles
 
   anim = animation.FuncAnimation(fig, update_animation, frames=num_frames, interval=25, blit=True, repeat=False)
   if progress_time:
